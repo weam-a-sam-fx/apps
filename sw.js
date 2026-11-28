@@ -1,4 +1,4 @@
-const C='apps-v58',A=['core.css','core.js','fg.js','wf.js','data.json','fg.html','wf.html','fg-icon.svg','wf-icon.svg','index.html','privacy.html','wf.webmanifest','fg.webmanifest','news.json','offers.json','affiliates.json','changes.json','member.json','fgdir.json','analyses.json'];
+const C='apps-v59',A=['core.css','core.js','fg.js','wf.js','data.json','fg.html','wf.html','fg-icon.svg','wf-icon.svg','index.html','privacy.html','wf.webmanifest','fg.webmanifest','news.json','offers.json','affiliates.json','changes.json','member.json','fgdir.json','analyses.json','fg_news.json'];
 const S=new Set(['core.css','core.js','fg.js','wf.js','fg.html','wf.html','index.html','privacy.html','fg-icon.svg','wf-icon.svg','wf.webmanifest','fg.webmanifest']);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(A.map(u=>c.add(u).catch(()=>0)))));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
