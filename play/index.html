@@ -1,33 +1,84 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>لعبة الذاكرة Memory Match | ألعاب مجانية أونلاين وأوفلاين</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="description" content="لعبة ذاكرة مجانية بالعربي والإنجليزي: اقلب الكروت وطابق الأزواج. بتشتغل بدون إنترنت ومن غير تسجيل. Free offline memory card game."><link rel="canonical" href="https://weam-a-sam-fx.github.io/apps/play/index.html"><meta property="og:type" content="website"><meta property="og:title" content="لعبة الذاكرة Memory Match | ألعاب مجانية أونلاين وأوفلاين"><meta property="og:description" content="لعبة ذاكرة مجانية بالعربي والإنجليزي: اقلب الكروت وطابق الأزواج. بتشتغل بدون إنترنت ومن غير تسجيل. Free offline memory card game."><meta property="og:url" content="https://weam-a-sam-fx.github.io/apps/play/index.html"><meta property="og:locale" content="ar_AR"><meta property="og:locale:alternate" content="en_US"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="لعبة الذاكرة Memory Match | ألعاب مجانية أونلاين وأوفلاين"><meta name="twitter:description" content="لعبة ذاكرة مجانية بالعربي والإنجليزي: اقلب الكروت وطابق الأزواج. بتشتغل بدون إنترنت ومن غير تسجيل. Free offline memory card game."><meta name="theme-color" content="#1b1340">
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Memory Match | لعبة الذاكرة | Free offline card game</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="canonical" href="https://weam-a-sam-fx.github.io/apps/play/index.html">
+<meta name="description" content="Memory Match: flip cards and find the pairs. 3 levels, best scores per level, sound and theme options, English and Arabic, works offline, no accounts, no ads. لعبة ذاكرة مجانية بثلاث مستويات وتعمل بدون إنترنت.">
+<meta name="theme-color" content="#1b1340">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#1b1340;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 14px 20px}
-h1{font-size:22px;margin:4px 0 10px}.bar{display:flex;gap:8px;width:100%;max-width:420px;justify-content:space-between;align-items:center;margin-bottom:12px}.pill{background:#2a1f63;border-radius:14px;padding:8px 12px;font-size:14px;white-space:nowrap}
-button{font:inherit;color:#fff;background:#8e7dff;border:0;border-radius:14px;padding:10px 14px;font-weight:700}button.g{background:#2a1f63}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:420px;direction:ltr}
-.c{aspect-ratio:1;perspective:600px;background:none;padding:0;border:0}.in{position:relative;width:100%;height:100%;transition:transform .35s;transform-style:preserve-3d}.c.f .in,.c.m .in{transform:rotateY(180deg)}
-.fa,.ba{position:absolute;inset:0;border-radius:16px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;font-size:clamp(28px,10vw,46px)}.ba{background:linear-gradient(135deg,#8e7dff,#ff6b9d)}.fa{background:#fff;transform:rotateY(180deg)}.c.m .fa{background:#b9f6ca}
-.msg{margin:14px 0;font-size:18px;min-height:26px;text-align:center}.sp{flex:1}.note{font-size:12px;color:#b9b2e6;margin-top:8px;text-align:center}
+:root{--bg:#1b1340;--bg2:#2a1f63;--ac:#8e7dff;--tx:#fff;--mu:#b9b2e6;--ok:#4cd39a}
+body.light{--bg:#f4f1ff;--bg2:#e2dcff;--ac:#5a45e0;--tx:#1b1340;--mu:#4b4380}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:12px 12px 24px}
+h1{font-size:22px;margin:4px 0 10px}
+.bar{display:flex;gap:8px;width:100%;max-width:440px;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.pill{background:var(--bg2);border-radius:14px;padding:8px 12px;font-size:14px;font-weight:700}
+button,.lnk{font:inherit;color:#fff;background:var(--ac);border:0;border-radius:14px;padding:10px 14px;font-weight:700;text-decoration:none;display:inline-block}
+button.g,.lnk{background:var(--bg2);color:var(--tx)}
+button.on{outline:2px solid var(--ok)}
+.grid{display:grid;gap:8px;width:100%;max-width:440px;direction:ltr}
+.c{min-width:0;aspect-ratio:1;perspective:600px;background:none;padding:0;border:0}
+.in{position:relative;width:100%;height:100%;transition:transform .35s;transform-style:preserve-3d}
+.c.f .in,.c.m .in{transform:rotateY(180deg)}
+.fa,.ba{position:absolute;inset:0;border-radius:14px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden}
+.ba{background:linear-gradient(135deg,var(--ac),#5a45e0)}
+.fa{background:var(--bg2);overflow:hidden;transform:rotateY(180deg)}
+.c.m .fa{background:#2b3a67;box-shadow:inset 0 0 0 3px var(--ok)}body.light .c.m .fa{background:#fff}
+.msg{width:100%;max-width:440px;overflow-wrap:anywhere;padding:0 6px;margin:12px 0;font-size:18px;min-height:26px;text-align:center}
+.note{font-size:12px;color:var(--mu);margin-top:8px;text-align:center;max-width:440px}
+.stats{width:100%;max-width:440px;background:var(--bg2);border-radius:14px;padding:10px 12px;font-size:13px;margin-top:10px}
+.stats div{display:flex;justify-content:space-between;padding:2px 0}
 </style></head><body>
 <h1 id="t"></h1>
+<div class="bar" id="lv"></div>
 <div class="bar"><span class="pill" id="mv"></span><span class="pill" id="tm"></span><span class="pill" id="bs"></span></div>
 <div class="grid" id="g"></div>
-<div class="msg" id="ms"></div>
-<div class="bar"><button id="nw"></button><button class="g" id="lg"></button><button class="g" id="ins" hidden></button><a href="blocks.html" id="bl" style="color:#fff;background:#2a1f63;border-radius:14px;padding:10px 14px;font-weight:700;text-decoration:none"></a></div>
-<div class="note" id="nt"></div><div class="note"><a href="about.html" style="color:#b9b2e6">عن الألعاب | About</a></div>
+<div class="msg" id="ms" aria-live="polite"></div>
+<div class="bar"><button id="nw"></button><button class="g" id="sd"></button><button class="g" id="th"></button><button class="g" id="lg"></button></div>
+<div class="stats" id="st"></div>
+<div class="bar" style="margin-top:10px"><button class="g" id="ins" hidden></button><a class="lnk" href="blocks.html" id="bl"></a></div>
+<div class="note" id="nt"></div><div class="note"><a href="about.html" style="color:var(--mu)">About | عن الألعاب</a></div>
 <script>
-const S={ar:{t:'لعبة الذاكرة',mv:'الحركات',tm:'الوقت',bs:'أفضل',nw:'لعبة جديدة',win:'برافو! خلصتها في {m} حركة و{s} ثانية',rec:'رقم قياسي جديد!',ins:'تثبيت التطبيق',nt:'لعبة مجانية تشتغل بدون إنترنت. مفيش حسابات ولا جمع بيانات، النتائج بتتحفظ على جهازك بس.'},en:{t:'Memory Match',mv:'Moves',tm:'Time',bs:'Best',nw:'New game',win:'Well done! {m} moves, {s} seconds',rec:'New record!',ins:'Install app',nt:'Free game that works offline. No accounts, no data collection. Scores stay on your device.'}};
-let L=localStorage.getItem('pg_lang')||('en');
-const E=['🦊','🐼','🦁','🐸','🐙','🦄','🐝','🐳'];let cards=[],open=[],lock=false,moves=0,t0=0,tick=null,done=0;
+const S={
+en:{t:'Memory Match',mv:'Moves',tm:'Time',bs:'Best',nw:'New game',win:'Well done! {m} moves, {s} seconds',rec:'New best for this level!',ins:'Install app',nt:'Free game that works offline. No accounts, no ads, no data collection. Scores stay on your device.',lv:['Easy','Medium','Hard'],sdOn:'Sound: on',sdOff:'Sound: off',th:'Theme',bl:'Block puzzle',pl:'Played',wn:'Won',bst:'Best',none:'none yet',
+ help:'Find all the pairs with the fewest moves.'},
+ar:{t:'لعبة الذاكرة',mv:'الحركات',tm:'الوقت',bs:'أفضل',nw:'لعبة جديدة',win:'برافو! خلصتها في {m} حركة و{s} ثانية',rec:'رقم قياسي جديد في المستوى ده!',ins:'تثبيت التطبيق',nt:'لعبة مجانية تشتغل بدون إنترنت. من غير حسابات ولا إعلانات ولا جمع بيانات. النتائج بتتحفظ على جهازك بس.',lv:['سهل','متوسط','صعب'],sdOn:'الصوت: شغال',sdOff:'الصوت: مقفول',th:'الشكل',bl:'لعبة تركيب الأشكال',pl:'اتلعب',wn:'فزت',bst:'الأفضل',none:'لسه',
+ help:'لاقي كل الأزواج بأقل عدد حركات.'}};
+const LV=[{c:4,r:3},{c:4,r:4},{c:6,r:4}];
+const P=['<circle cx="12" cy="12" r="8"/>','<rect x="4" y="4" width="16" height="16" rx="3"/>','<path d="M12 3 22 21H2z"/>','<path d="M12 2l3 7 7.5.6-5.7 5 1.8 7.4L12 18l-6.6 4 1.8-7.4-5.7-5L9 9z"/>','<path d="M12 21C4 14 2 10 2 7a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 7-10 14z"/>','<path d="M12 2l9 10-9 10L3 12z"/>','<path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/>','<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>','<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>','<path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/>','<path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0" fill-rule="evenodd"/>','<path d="M2 12 12 2l10 10-10 10zM12 7l-5 5 5 5 5-5z" fill-rule="evenodd"/>'];
+const CO=['#ff6b9d','#4ecdc4','#ffd166','#8e7dff','#ff8a5b','#5ac8fa','#c4a7ff','#f7e06c','#7bd88f','#ff7b7b','#6dd3ff','#e0a3ff'];
+const E=P.map((p,i)=>'<svg viewBox="0 0 24 24" width="62%" height="62%" fill="'+CO[i]+'">'+p+'</svg>');
+let L=localStorage.getItem('pg_lang')||'en',lvl=+localStorage.getItem('mm_lvl')||0,snd=localStorage.getItem('mm_snd')!=='0';
+if(localStorage.getItem('mm_theme')==='light')document.body.classList.add('light');
+let cards=[],open=[],lock=false,moves=0,t0=0,tick=null,done=0,ac=null;
 const $=i=>document.getElementById(i),T=k=>S[L][k];
-function bestKey(){return 'pg_best'}
-function ui(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';$('t').textContent=T('t');$('nw').textContent=T('nw');$('lg').textContent=L==='ar'?'EN':'AR';$('ins').textContent=T('ins');$('bl').textContent=L==='ar'?'تركيب الأشكال':'Shape Fit';$('nt').textContent=T('nt');stat()}
-function stat(){$('mv').textContent=T('mv')+': '+moves;const s=t0?Math.floor((Date.now()-t0)/1000):0;$('tm').textContent=T('tm')+': '+s+'s';const b=localStorage.getItem(bestKey());$('bs').textContent=T('bs')+': '+(b?b:'-')}
-function newGame(){clearInterval(tick);t0=0;moves=0;open=[];lock=false;done=0;$('ms').textContent='';const a=E.concat(E);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
-const g=$('g');g.innerHTML='';cards=a.map((e,i)=>{const b=document.createElement('button');b.className='c';b.setAttribute('aria-label','card '+(i+1));b.innerHTML='<div class="in"><div class="ba"></div><div class="fa">'+e+'</div></div>';b.onclick=()=>flip(i);g.append(b);return {e,b,m:false}});stat()}
-function flip(i){const c=cards[i];if(lock||c.m||open.includes(i))return;if(!t0){t0=Date.now();tick=setInterval(stat,1000)}c.b.classList.add('f');open.push(i);if(open.length===2){moves++;const[x,y]=open;if(cards[x].e===cards[y].e){[x,y].forEach(k=>{cards[k].m=true;cards[k].b.classList.add('m')});open=[];done++;if(navigator.vibrate)navigator.vibrate(30);if(done===E.length)win()}else{lock=true;setTimeout(()=>{[x,y].forEach(k=>cards[k].b.classList.remove('f'));open=[];lock=false},700)}}stat()}
-function win(){clearInterval(tick);const s=Math.floor((Date.now()-t0)/1000);let m=T('win').replace('{m}',moves).replace('{s}',s);const b=+localStorage.getItem(bestKey())||0;if(!b||moves<b){localStorage.setItem(bestKey(),moves);m+=' | '+T('rec')}$('ms').textContent=m;stat()}
-$('nw').onclick=newGame;$('lg').onclick=()=>{L=L==='ar'?'en':'ar';localStorage.setItem('pg_lang',L);ui()};
-let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!matchMedia('(display-mode: standalone)').matches&&!/WeamAPK/.test(navigator.userAgent))$('ins').hidden=false});$('ins').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$('ins').hidden=true}};
+function load(){try{return JSON.parse(localStorage.getItem('mm_stats')||'{}')}catch(e){return{}}}
+function save(s){localStorage.setItem('mm_stats',JSON.stringify(s))}
+function beep(f,d){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.06;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function ui(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+ $('t').textContent=T('t');$('nw').textContent=T('nw');$('lg').textContent=L==='ar'?'EN':'AR';$('th').textContent=T('th');$('bl').textContent=T('bl');
+ $('sd').textContent=T(snd?'sdOn':'sdOff');$('nt').textContent=T('nt');$('ins').textContent=T('ins');
+ $('lv').innerHTML='';T('lv').forEach((n,i)=>{const b=document.createElement('button');b.className='g'+(i===lvl?' on':'');b.textContent=n;b.onclick=()=>{lvl=i;localStorage.setItem('mm_lvl',i);ui();newGame()};$('lv').appendChild(b)});
+ stat();stats()}
+function stats(){const s=load();let h='';T('lv').forEach((n,i)=>{const x=s[i]||{p:0,w:0};h+='<div><span>'+n+'</span><span>'+T('pl')+' '+x.p+' · '+T('wn')+' '+x.w+' · '+T('bst')+' '+(x.m?x.m+' / '+x.t+'s':T('none'))+'</span></div>'});$('st').innerHTML=h}
+function stat(){$('mv').textContent=T('mv')+': '+moves;const s=t0?Math.floor((Date.now()-t0)/1000):0;$('tm').textContent=T('tm')+': '+s+'s';const b=(load()[lvl]||{}).m;$('bs').textContent=T('bs')+': '+(b||'-')}
+function newGame(){clearInterval(tick);t0=0;moves=0;open=[];lock=false;done=0;$('ms').textContent=T('help');
+ const n=LV[lvl].c*LV[lvl].r/2,a=E.slice(0,n);const d=a.concat(a);
+ for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
+ const g=$('g');g.innerHTML='';g.style.gridTemplateColumns='repeat('+LV[lvl].c+',1fr)';
+ 
+ cards=d.map((e,i)=>{const b=document.createElement('button');b.className='c';b.setAttribute('aria-label','card '+(i+1));b.innerHTML='<div class="in"><div class="ba"></div><div class="fa">'+e+'</div></div>';b.onclick=()=>flip(i);g.appendChild(b);return{e,b,m:false}});
+ const s=load();s[lvl]=s[lvl]||{p:0,w:0};s[lvl].p++;save(s);stat();stats()}
+function flip(i){const c=cards[i];if(lock||c.m||open.includes(i))return;if(!t0){t0=Date.now();tick=setInterval(stat,1000)}
+ c.b.classList.add('f');beep(440,.06);open.push(i);
+ if(open.length===2){moves++;const[x,y]=open;stat();
+  if(cards[x].e===cards[y].e){cards[x].m=cards[y].m=true;cards[x].b.classList.add('m');cards[y].b.classList.add('m');open=[];done++;beep(660,.12);if(done===cards.length/2)win()}
+  else{lock=true;setTimeout(()=>{cards[x].b.classList.remove('f');cards[y].b.classList.remove('f');open=[];lock=false},700)}}}
+function win(){clearInterval(tick);const s=Math.floor((Date.now()-t0)/1000);let m=T('win').replace('{m}',moves).replace('{s}',s);
+ const all=load(),x=all[lvl];x.w++;if(!x.m||moves<x.m||(moves===x.m&&s<x.t)){if(!x.m||moves<=x.m){x.m=moves;x.t=s;m+=' - '+T('rec')}}save(all);$('ms').textContent=m;beep(880,.25);stat();stats()}
+$('nw').onclick=newGame;
+$('lg').onclick=()=>{L=L==='ar'?'en':'ar';localStorage.setItem('pg_lang',L);ui();$('ms').textContent=T('help')};
+$('sd').onclick=()=>{snd=!snd;localStorage.setItem('mm_snd',snd?'1':'0');ui()};
+$('th').onclick=()=>{document.body.classList.toggle('light');localStorage.setItem('mm_theme',document.body.classList.contains('light')?'light':'dark')};
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!matchMedia('(display-mode: standalone)').matches&&!/WeamAPK/.test(navigator.userAgent))$('ins').hidden=false});
+$('ins').onclick=async()=>{if(dp){dp.prompt();dp=null;$('ins').hidden=true}};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 ui();newGame();
 </script></body></html>
