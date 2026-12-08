@@ -1,0 +1,27 @@
+name: gold-feed-check
+on:
+  schedule:
+    - cron: '30 8 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail when the newest gold entry is stale
+        run: |
+          python3 - <<'PY'
+          import json, datetime, sys
+          d = json.load(open('gold-daily.json'))
+          dates = sorted(e['date'] for e in d['entries'])
+          newest = datetime.date.fromisoformat(dates[-1])
+          today = datetime.datetime.now(datetime.timezone.utc).date()
+          age = (today - newest).days
+          print(f'newest gold entry: {dates[-1]} (age {age} day(s))')
+          if age > 1:
+              print(f'::error title=Gold feed stale::gold-daily.json has no entry newer than {dates[-1]} ({age} days old). The daily gold writer has stopped.')
+              sys.exit(1)
+          print('gold feed is fresh')
+          PY
